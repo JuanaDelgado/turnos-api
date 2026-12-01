@@ -1,5 +1,7 @@
 package com.juana.turnos_api.controller;
 
+import com.juana.turnos_api.dto.AuthResponse;
+import com.juana.turnos_api.dto.LoginRequest;
 import com.juana.turnos_api.dto.RegistroRequest;
 import com.juana.turnos_api.dto.UsuarioResponse;
 import com.juana.turnos_api.service.AuthService;
@@ -22,5 +24,10 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<UsuarioResponse> registrar(@Valid @RequestBody RegistroRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.registrar(request));
+    }
+
+    @PostMapping("/login")
+    public AuthResponse login(@Valid @RequestBody LoginRequest request) {
+        return  authService.login(request);
     }
 }

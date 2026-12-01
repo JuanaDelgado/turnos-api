@@ -1,15 +1,14 @@
 package com.juana.turnos_api.config;
 
-import com.juana.turnos_api.model.Cliente;
-import com.juana.turnos_api.model.EstadoTurno;
-import com.juana.turnos_api.model.Profesional;
-import com.juana.turnos_api.model.Turno;
+import com.juana.turnos_api.model.*;
 import com.juana.turnos_api.repository.ClienteRepository;
 import com.juana.turnos_api.repository.ProfesionalRepository;
 import com.juana.turnos_api.repository.TurnoRepository;
+import com.juana.turnos_api.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -22,9 +21,14 @@ public class DataLoader implements CommandLineRunner {
     private final ClienteRepository clienteRepository;
     private final ProfesionalRepository profesionalRepository;
     private final TurnoRepository turnoRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) {
+        crearUsuarioSiNoExiste("admin@turnos.com", "Admin2026!", Rol.ADMIN);
+        crearUsuarioSiNoExiste("sebastian@turnos.com", "Sebastian2026!", Rol.PROFESIONAL);
+
         if (profesionalRepository.count() > 0) {
             log.info("La base ya tiene datos: no se cargan de ejemplo.");
             return;
@@ -45,5 +49,12 @@ public class DataLoader implements CommandLineRunner {
 
         log.info("Datos de ejemplo cargados.");
 
+    }
+
+    private void crearUsuarioSiNoExiste(String email, String password, Rol rol) {
+        if (!usuarioRepository.existsByEmail(email)) {
+            usuarioRepository.save(new Usuario(null, email, passwordEncoder.encode(password), rol));
+            log.info("Usuario {} creado con rol {}", email, rol);
+        }
     }
 }

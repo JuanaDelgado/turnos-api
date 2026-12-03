@@ -1,0 +1,1 @@
+![CI](https://github.com/JuanaDelgado/turnos-api/actions/workflows/ci.yml/badge.svg)

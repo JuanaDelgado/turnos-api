@@ -5,7 +5,10 @@ import com.juana.turnos_api.dto.TurnoResponse;
 import com.juana.turnos_api.exception.HorarioOcupadoException;
 import com.juana.turnos_api.exception.RecursoNoEncontradoException;
 import com.juana.turnos_api.model.EstadoTurno;
+import com.juana.turnos_api.security.CustomUserDetailsService;
+import com.juana.turnos_api.security.JwtService;
 import com.juana.turnos_api.service.TurnoService;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +26,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(TurnoController.class)
+@AutoConfigureMockMvc(addFilters = false)
 public class TurnoControllerTest {
 
     @Autowired
@@ -30,6 +34,12 @@ public class TurnoControllerTest {
 
     @MockitoBean
     private TurnoService turnoService;
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private CustomUserDetailsService customUserDetailsService;
 
     private TurnoResponse turnoDeEjemplo() {
         return new TurnoResponse(10L, 1L, "Noelia Martínez", 2L, "Antonia Blanco",

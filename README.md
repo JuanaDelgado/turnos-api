@@ -106,4 +106,4 @@ Para correr los tests (con Docker prendido): `./mvnw verify`
 
 ## Autora
 
-Juana Delgado · [LinkedIn](https://www.linkedin.com/in/juana-delgado-82649929) · [GitHub](https://github.com/JuanaDelgado)
+Juana Delgado · [LinkedIn](https://www.linkedin.com/in/juana-delgado-826499291) · [GitHub](https://github.com/JuanaDelgado)
